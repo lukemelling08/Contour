@@ -8,6 +8,7 @@ import type { DataSource, LayerArchives } from './dataSource';
 import { addOverlays } from './overlays';
 import { provideFlags } from './flags';
 import { buildStyle } from './style';
+import { BASE } from '../config';
 import { mapPadding } from './padding';
 import { setupTerrain, type Terrain } from './terrain';
 import { lastKnownPosition } from '../geo/useGeolocation';
@@ -73,7 +74,7 @@ export function MapView({ data, onReady, onDataError }: Props) {
       const last = lastKnownPosition();
       const map = new maplibregl.Map({
         container: containerRef.current!,
-        style: buildStyle(window.location.origin, { tiles, terrain }),
+        style: buildStyle(window.location.origin + BASE.replace(/\/$/, ''), { tiles, terrain }),
         // Open where the walker was last seen; GPS then moves the view to them.
         ...(last ? { center: [last.lng, last.lat] as [number, number], zoom: 13 } : { bounds: UK_BOUNDS, fitBoundsOptions: { padding: mapPadding() } }),
         maxBounds: MAX_BOUNDS,

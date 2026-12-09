@@ -1,8 +1,9 @@
+import { BASE } from '../config';
 import { useEffect, useState } from 'react';
 
 type SpriteIndex = Record<string, { x: number; y: number; width: number; height: number; pixelRatio: number }>;
 let index: Promise<SpriteIndex> | null = null;
-const loadIndex = () => (index ??= fetch('/map/sprites/sprite@2x.json').then((r) => r.json() as Promise<SpriteIndex>));
+const loadIndex = () => (index ??= fetch(`${BASE}map/sprites/sprite@2x.json`).then((r) => r.json() as Promise<SpriteIndex>));
 
 /** One icon from the map's own sprite sheet, so the key matches the map exactly. */
 export function SpriteIcon({ name }: { name: string }) {
@@ -18,7 +19,7 @@ export function SpriteIcon({ name }: { name: string }) {
       style={{
         width: s.width / r,
         height: s.height / r,
-        backgroundImage: 'url(/map/sprites/sprite@2x.png)',
+        backgroundImage: `url(${BASE}map/sprites/sprite@2x.png)`,
         backgroundPosition: `${-s.x / r}px ${-s.y / r}px`,
         backgroundSize: `${128}px auto`,
       }}

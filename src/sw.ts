@@ -120,7 +120,9 @@ async function serveArchive(request: Request, name: string): Promise<Response> {
   });
 }
 
-const ARCHIVE_PATH = /^\/local-map\/([\w.@-]+\.pmtiles)$/;
+/** The path the app is served under, e.g. /Contour/ (the service worker sits at its root). */
+const BASE_PATH = new URL(self.registration.scope).pathname;
+const ARCHIVE_PATH = new RegExp(`^${BASE_PATH}local-map/([\\w.@-]+\\.pmtiles)$`);
 const archiveId = (url: URL) => (url.origin === self.location.origin ? ARCHIVE_PATH.exec(url.pathname)?.[1] : undefined);
 registerRoute(({ url }) => !!archiveId(url), ({ request, url }) => serveArchive(request, archiveId(url)!), 'GET');
 registerRoute(({ url }) => !!archiveId(url), ({ request, url }) => serveArchive(request, archiveId(url)!), 'HEAD');
@@ -130,13 +132,13 @@ registerRoute(({ url }) => !!archiveId(url), ({ request, url }) => serveArchive(
 // fonts, or code points above U+FFFF such as emoji in POI names) get an empty glyph set
 // instead of a network request. Precached ranges are matched first by precacheAndRoute.
 registerRoute(
-  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith('/map/fonts/') && url.pathname.endsWith('.pbf'),
+  ({ url }) => url.origin === self.location.origin && url.pathname.startsWith(`${BASE_PATH}map/fonts/`) && url.pathname.endsWith('.pbf'),
   async () => new Response(new Uint8Array(0), { status: 200, headers: { 'Content-Type': 'application/x-protobuf' } }),
 );
 
 // ---------------------------------------------------------------- app shell navigation
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('index.html'), {
-    denylist: [/^\/data\//, /^\/local-map\//],
+    denylist: [new RegExp(`^${BASE_PATH}data/`), new RegExp(`^${BASE_PATH}local-map/`)],
   }),
 );

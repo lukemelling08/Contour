@@ -48,7 +48,11 @@ function httpsConfig(mode: string) {
   return { plugins: [basicSsl()], https: undefined };
 }
 
+/** Served under a sub-path on GitHub Pages: BASE=/Contour/ npm run build */
+const base = process.env.BASE ?? '/';
+
 export default defineConfig(({ mode }) => ({
+  base,
   plugins: [
     react(),
     serveMapData(),
@@ -67,12 +71,12 @@ export default defineConfig(({ mode }) => ({
         background_color: '#1d3a2b',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png' },
+          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png' },
+          { src: `${base}icons/maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       injectManifest: {

@@ -1,16 +1,23 @@
 import type { LngLatBoundsLike } from 'maplibre-gl';
 
-/** Where the app downloads the map data from during installation (same origin as the app). */
+/** The path the app is served under ('/' locally, '/Contour/' on GitHub Pages). */
+export const BASE = import.meta.env.BASE_URL;
+
+/**
+ * Where the app downloads the map data from during installation: VITE_DATA_URL when set
+ * (a separate host, which must allow CORS and Range requests), else /data/ next to the app.
+ */
+const DATA_URL = (import.meta.env.VITE_DATA_URL as string | undefined)?.replace(/\/?$/, '/') || `${BASE}data/`;
 export const INSTALL_SOURCE = {
-  manifestUrl: '/data/uk.manifest.json',
-  fileUrl: (file: string) => `/data/${file}`,
+  manifestUrl: `${DATA_URL}uk.manifest.json`,
+  fileUrl: (file: string) => `${DATA_URL}${file}`,
 } as const;
 
 /**
  * Virtual URLs that only the service worker answers, from on-device storage. Nothing
  * exists at these paths on the server, so they can never silently reach the network.
  */
-export const localArchiveUrl = (name: string) => `/local-map/${name}`;
+export const localArchiveUrl = (name: string) => `${BASE}local-map/${name}`;
 export const TERRAIN_MAXZOOM = 11;
 
 /** File names inside the Origin Private File System (OPFS). */
