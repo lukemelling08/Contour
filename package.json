@@ -1,0 +1,50 @@
+{
+  "name": "contour",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "vite --host --mode https",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "preview:https": "vite preview --host --mode https",
+    "typecheck": "tsc -b",
+    "assets": "node scripts/build-assets.mjs",
+    "map:build": "bash scripts/build-map-data.sh",
+    "map:verify": "node scripts/verify-map-data.mjs",
+    "test:offline": "node scripts/test-offline.mjs",
+    "test:integrity": "node scripts/test-integrity.mjs",
+    "map:outdoor": "bash scripts/build-map-data.sh outdoor places regions manifest",
+    "map:terrain": "bash scripts/build-map-data.sh terrain regions manifest",
+    "map:manifest": "node scripts/write-manifest.mjs"
+  },
+  "dependencies": {
+    "hash-wasm": "^4.13.0",
+    "maplibre-contour": "^0.2.0",
+    "maplibre-gl": "^6.21.0",
+    "pmtiles": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fflate": "^0.8.4",
+    "pbf": "^5.2.1",
+    "playwright": "^1.65.2",
+    "sirv": "^3.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-expiration": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1"
+  }
+}

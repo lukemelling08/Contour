@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d3a2b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Contour" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Offline map of the United Kingdom" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>Contour</title>
+    <!-- The opening screen, drawn before any script loads (the app takes it over). -->
+    <style>
+      html, body { background: #1d3a2b; }
+      .splash--static { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; background: #1d3a2b radial-gradient(ellipse at 50% 40%, #27503b 0%, #1d3a2b 55%, #142a1f 100%); color: #f1ece0; font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; text-align: center; }
+      .splash--static h1 { margin: 0; font-size: clamp(44px, 13vw, 64px); font-weight: 500; letter-spacing: 0.06em; line-height: 1; }
+      .splash--static::after { content: ''; min-height: 96px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="splash--static"><div><h1>Contour</h1></div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
