@@ -296,3 +296,4 @@ Host `dist/` over **HTTPS** as static files. Put the files listed in `map-data/u
 - **iPhone hardware:** Safari and the Home Screen (standalone) app, pinch, rotate and pan feel, safe areas and the home indicator, a real GPS fix, and offline use after force-quitting in Aeroplane Mode. Follow [Testing on an iPhone](#testing-on-an-iphone).
 - **WebKit-specific paths:** Safari's OPFS access from a service worker. If Safari refuses it, the app reads OPFS directly from the page instead, which is still local, but that path has only been exercised in Chromium. The same goes for `createSyncAccessHandle` in a module worker on iOS, and for iOS quota and eviction behaviour with a 1.5 GB file.
 - Performance on a real mobile GPU: the automated runs used software rendering.
+# Contour
